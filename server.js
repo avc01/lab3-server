@@ -4,8 +4,51 @@ const cors = require("cors");
 const app = express();
 const PORT = 3001;
 
+// Mock data for medics
+const medics = [
+  {
+    id: 1,
+    name: "Dr. Sofia Martinez",
+    specialty: "Cardiology",
+    yearsExperience: 12,
+    location: "San Jose",
+  },
+  {
+    id: 2,
+    name: "Dr. Daniel Rivera",
+    specialty: "Pediatrics",
+    yearsExperience: 8,
+    location: "Alajuela",
+  },
+  {
+    id: 3,
+    name: "Dra. Camila Torres",
+    specialty: "Dermatology",
+    yearsExperience: 6,
+    location: "Cartago",
+  },
+  {
+    id: 4,
+    name: "Dr. Luis Fernández",
+    specialty: "Neurology",
+    yearsExperience: 15,
+    location: "Heredia",
+  },
+  {
+    id: 5,
+    name: "Dra. Valeria Solano",
+    specialty: "Gynecology",
+    yearsExperience: 10,
+    location: "Puntarenas",
+  },
+];
+
 
 app.use(cors({ origin: "http://localhost:5173" }));
+
+app.get("/list-medics", (req, res) => {
+  res.json(medics);
+});
 
 // Just a plain HTML string
 const formHtml = `
